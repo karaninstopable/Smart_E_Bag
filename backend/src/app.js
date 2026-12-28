@@ -23,7 +23,11 @@ const app = express();
 // ---- Security & parsing middleware ----
 app.set('trust proxy', 1); // hosted behind a proxy: limit per visitor, not for everyone together
 // CSP off so Razorpay checkout and web fonts load from the served app
-app.use(helmet({ contentSecurityPolicy: false }));
+app.use(helmet({
+  contentSecurityPolicy: false,
+  crossOriginOpenerPolicy: { policy: 'same-origin-allow-popups' }, // lets the bank pop-up report back
+  referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
+}));
 app.use(
   cors({
     origin: process.env.CLIENT_URL,
