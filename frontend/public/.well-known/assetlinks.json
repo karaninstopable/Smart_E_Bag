@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.onrender.smart_e_bag.twa",
+        "sha256_cert_fingerprints": ["EA:34:9E:71:16:6B:56:4C:22:AF:B9:56:AF:E0:FF:43:D5:56:58:DD:55:26:7A:72:F8:F6:EA:9B:A7:ED:B6:AC"]
+      }
+    }]
