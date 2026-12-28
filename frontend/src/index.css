@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    /* soft pastel lavender page colour; white cards stand out against it */
+    background-color: #eef0fb;
+    @apply antialiased text-slate-800 min-h-[100dvh] selection:bg-brand-200 selection:text-brand-900;
+  }
+  input,
+  select,
+  textarea {
+    /* 16px stops iOS from zooming into fields */
+    font-size: 16px;
+  }
+  @media (min-width: 640px) {
+    input,
+    select,
+    textarea {
+      font-size: inherit;
+    }
+  }
+}
+
+/* Calm page background (the old rainbow pattern was removed) */
+.bg-smartbag-pattern {
+  background-color: #eef0fb;
+  background-image: linear-gradient(180deg, #e2e6f8 0%, #eef0fb 320px);
+}
+
+/* Decorative blobs are no longer used; kept as no-ops so older pages still render */
+.bg-ambient-glow,
+.ambient-blob-1,
+.ambient-blob-2,
+.ambient-blob-3,
+.ambient-blob-4 {
+  display: none;
+}
+
+/* Surfaces */
+.glass-card {
+  background-color: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 16px -4px rgba(15, 23, 42, 0.08);
+}
+
+.glass-nav {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.9);
+}
+
+/* Reusable pieces for the customer app */
+@layer components {
+  .card {
+    @apply bg-white rounded-2xl border border-slate-200/80 shadow-card;
+  }
+  .label-xs {
+    @apply text-[11px] font-semibold uppercase tracking-wide text-slate-500;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-700 active:bg-brand-800 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+}
+
+/* Safe area for phones with a home indicator */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}

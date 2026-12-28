@@ -1,0 +1,7 @@
+// Wraps an async route handler and forwards any rejected promise to Express's
+// error-handling middleware, so controllers never need their own try/catch.
+const asyncHandler = (fn) => (req, res, next) => {
+  Promise.resolve(fn(req, res, next)).catch(next);
+};
+
+export default asyncHandler;
