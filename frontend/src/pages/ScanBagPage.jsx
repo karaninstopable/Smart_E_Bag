@@ -95,6 +95,11 @@ export default function ScanBagPage() {
         const back = cams.find((c) => /back|rear|environment/i.test(c.label)) || cams[cams.length - 1];
         await scanner.start(back.id, config, onDecoded, () => {});
       }
+            try {
+        await scannerRef.current?.applyVideoConstraints({ advanced: [{ zoom: 2 }] });
+      } catch {
+        /* this phone does not support zoom */
+      }
       setStatus('scanning');
     } catch (err) {
       const name = err?.name || '';
